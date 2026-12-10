@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xGC simulator</title>
+<style>
+:root {
+  --bg: #DCE3EA; --card: #FFFFFF; --text: #1F2933; --label: #546374; --line: #C3CDD7;
+  --primary: #2D5877; --field: #E9F0F6; --dark: #3F3F3F; --red: #D63031;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+       font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { background: #1F2933; color: #fff; padding: 6px 14px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+header span { color: #C3CDD7; font-size: 12px; }
+/* One screen, no scrolling: the board on the left as large as the height
+   allows, the gas space and the faults beside it. */
+main { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 12px; padding: 12px; align-items: start;
+       grid-template-columns: minmax(300px, 1fr) 360px 360px; }
+@media (max-width: 1120px) { main { grid-template-columns: 1fr 1fr; } #left { grid-column: 1 / -1; } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 8px; } }
+.card { background: var(--card); border-radius: 6px; padding: 10px 12px; }
+.card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--label); margin: 0 0 4px; font-weight: 600; }
+#left { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+#bezel { background: #2B3138; padding: 8px; border-radius: 10px; width: min(100%, calc((100vh - 172px) * 480 / 272 + 16px)); min-width: 260px; }
+#screen { display: block; width: 100%; aspect-ratio: 480 / 272; image-rendering: pixelated; touch-action: none; cursor: pointer; background: #000; }
+#halt { display: none; background: #000; color: #fff; border: 3px solid var(--red); padding: 8px 12px; border-radius: 4px; }
+#run { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+#run label { color: var(--label); }
+#about { width: 100%; padding: 6px 12px; }
+#about summary { cursor: pointer; color: var(--label); }
+#about p { margin: 6px 0 0; color: var(--label); font-size: 12px; }
+.row { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px; align-items: center; min-height: 29px; }
+.row > label { color: var(--label); }
+.ctl { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.ctl select { width: 100%; }
+.val { font-variant-numeric: tabular-nums; }
+.unit { color: var(--label); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+button, select, input { font: inherit; }
+button { background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 6px; cursor: pointer; color: var(--text); white-space: nowrap; }
+button:hover { background: var(--field); }
+button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.bad.on { background: var(--dark); border-color: var(--dark); }
+input[type=number] { width: 60px; padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; -moz-appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+select { padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>xGC simulator</h1>
+  <span id="ver">firmware loading</span>
+  <span id="clock"></span>
+</header>
+<main>
+  <section id="left">
+    <div id="bezel"><canvas id="screen" width="480" height="272"></canvas></div>
+    <div id="halt"></div>
+    <div class="card" id="run">
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="0">Paused</option>
+        <option value="1" selected>Real time</option>
+        <option value="10">10 x</option>
+        <option value="60">60 x</option>
+        <option value="600">As fast as possible</option>
+      </select>
+      <span class="val" id="simtime"></span>
+      <button id="power">Power cycle</button>
+      <button id="fresh" title="Erases the settings and starts a new rig">New board</button>
+    </div>
+    <details class="card" id="about">
+      <summary>About the simulated rig</summary>
+      <p>The screen is the board firmware itself, built for the browser, over a simulated rig. Settings are kept in this browser between visits, as the board's serial flash keeps them. New board asks for a second click, then erases them.</p>
+      <p>Sample space 2 L and pump line 0.5 L; XV-1 passes 0.5 L/s fully open and strokes in 0.8 s; the pump takes 3 L/s down to 0.001 mb. FV-1 starts to pass gas above 10 %, little at first (the flow goes with the square of the opening past 10 %), and gives 30 mb.L/s fully open, less as the space nears the supply pressure. The sample gauge lag makes the sample space gauge follow the space with that time constant, as a slow gauge on a large space. Gas cooling stands in for a cold cryostat taking gas out of the sample space, so Low temp has to refill. Air into the pump line stands in for a pump that has stopped and lets air back (Vented: 20 mb.L/s, less as the line nears room pressure); turn Pump running off with it. Rough numbers for exercising the firmware, not a model of one cryostat.</p>
+      <p>Each fault is what the firmware sees through the Click boards: io.c runs unchanged over the simulated chips. A Click slow to answer after power-up shows at the next Power cycle: the turning-on screen waits for it up to 10 s, then F-1. The RPT 200 AR answers once Menu &gt; Gauges has it as the sample space gauge's model: rpt200.c runs unchanged over a simulated RS485 8 Click, and a gauge that stops giving good replies is F-2. A reading above 1200 mb, the top of its range, is W-1 and reads 1200 mb.</p>
+    </details>
+  </section>
+
+  <section class="card" id="gas">
+    <h2>Gas space</h2>
+    <div class="row"><label>Sample space gauge</label><span class="val" id="p1"></span></div>
+    <div class="row"><label>Pump line PT-1</label><span class="val" id="p2"></span></div>
+    <div class="row"><label>Pump valve XV-1</label><span class="val" id="xv"></span></div>
+    <div class="row"><label>Helium valve FV-1</label><span class="val" id="he"></span></div>
+    <hr>
+    <div class="row"><label>Set sample space</label><div class="ctl"><input type="number" id="p1set" step="any" value="1000"><span class="unit">mb</span><button id="p1go">Set</button></div></div>
+    <div class="row"><label>Pump running</label><div class="ctl"><button class="tg" data-id="4">On</button></div></div>
+    <div class="row"><label>Supply OK (PSL-1)</label><div class="ctl"><button class="tg" data-id="5">Yes</button></div></div>
+    <div class="row"><label>Helium supply</label><div class="ctl"><input type="number" id="psup" step="10" value="2000"><span class="unit">mb absolute</span></div></div>
+    <div class="row"><label>Air leak in</label><div class="ctl"><input type="number" id="leak" step="any" value="0.0002"><span class="unit">mb.L/s</span></div></div>
+    <div class="row"><label>Air into pump line, mb.L/s</label><div class="ctl"><input type="number" id="pleak" step="any" value="0">
+      <button data-pleak="0">None</button><button data-pleak="20">Vented</button></div></div>
+    <div class="row"><label>Gas cooling, L/s</label><div class="ctl"><input type="number" id="sink" step="any" value="0">
+      <button data-sink="0">None</button><button data-sink="0.005">Slow</button><button data-sink="0.02">Fast</button></div></div>
+    <div class="row"><label>Sample gauge lag, s</label><div class="ctl"><input type="number" id="lag" step="any" value="0">
+      <button data-lag="0">None</button><button data-lag="2">2 s</button><button data-lag="10">10 s</button></div></div>
+    <div class="row"><label>Sample stick out</label><div class="ctl"><button class="tg" data-id="21">No</button></div></div>
+  </section>
+
+  <section class="card" id="faults">
+    <h2>Faults</h2>
+    <div class="row"><label>Sample gauge signal</label><div class="ctl">
+      <select class="sel" data-id="9"><option value="0">Normal</option><option value="1">Unplugged (0 V)</option><option value="3">Over range (9 V)</option><option value="2">Signal high (10 V)</option></select></div></div>
+    <div class="row"><label>PT-1 signal</label><div class="ctl">
+      <select class="sel" data-id="10"><option value="0">Normal</option><option value="1">Unplugged (0 V)</option><option value="3">Over range (9 V)</option><option value="2">Signal high (10 V)</option></select></div></div>
+    <div class="row"><label>RPT 200 AR</label><div class="ctl">
+      <select class="sel" data-id="29"><option value="0">Answering</option><option value="1">No reply</option><option value="2">Bad checksum</option><option value="3">Refuses (NO_DEF)</option><option value="4">Garbled reply</option><option value="5">Reply 999999</option></select></div></div>
+    <div class="row"><label>RS485 8 Click echo</label><div class="ctl"><button class="tg" data-id="30">No</button></div></div>
+    <hr>
+    <div class="row"><label>AD-SWIO answers</label><div class="ctl"><button class="tg inv" data-id="11">Yes</button>
+      <button id="aiorst">Restart it</button><button id="aiostop">Stop ADC</button></div></div>
+    <div class="row"><label>DIGI I/O answers</label><div class="ctl"><button class="tg inv" data-id="12">Yes</button></div></div>
+    <div class="row"><label>AD-SWIO start-up</label><div class="ctl">
+      <select class="sel" data-id="27"><option value="0">Answers at once</option><option value="4">Answers after 4 s</option><option value="15">Answers after 15 s</option></select></div></div>
+    <div class="row"><label>DIGI I/O start-up</label><div class="ctl">
+      <select class="sel" data-id="28"><option value="0">Answers at once</option><option value="4">Answers after 4 s</option><option value="15">Answers after 15 s</option></select></div></div>
+    <hr>
+    <div class="row"><label>Pump valve output</label><div class="ctl">
+      <select class="sel" data-id="15"><option value="0">No fault</option><option value="1">Overload</option><option value="2">Shorted to 24 V</option><option value="4">24 V field supply missing</option><option value="8">Thermal shutdown</option></select></div></div>
+    <div class="row"><label>Pump valve stuck</label><div class="ctl"><button class="tg" data-id="13">No</button></div></div>
+    <div class="row"><label>Pump valve reeds</label><div class="ctl">
+      <select class="sel" data-id="14"><option value="0">As the valve</option><option value="1">Both closed</option><option value="2">Neither closed</option><option value="3">Open reed wire cut</option><option value="4">Shut reed wire cut</option></select></div></div>
+  </section>
+</main>
+
+<script src="xgc-wasm.js"></script>
+<script>
+'use strict';
+const STORE = 'xgc-sim-board';
+const $ = id => document.getElementById(id);
+const cv = $('screen'), ctx = cv.getContext('2d'), img = ctx.createImageData(480, 272);
+const bytes = Uint8Array.from(atob(window.XGC_WASM), c => c.charCodeAt(0));
+const module = new WebAssembly.Module(bytes);
+let x = null, halted = null, lastFrames = -1, lastBl = -1, flashTimer = 0;
+
+function store() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+function save(o) { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} }
+const mem8 = () => new Uint8Array(x.memory.buffer);
+const cstr = p => { const m = mem8(); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.subarray(p, e)); };
+
+// The serial flash, kept as the 4 KB sectors that are not blank.
+function flashSave() {
+  const f = new Uint8Array(x.memory.buffer, x.sim_flash(), x.sim_flash_size());
+  const sectors = {};
+  for (let s = 0; s < f.length; s += 4096) {
+    let blank = true;
+    for (let i = s; i < s + 4096; i += 4) if (f[i] !== 0xff || f[i + 1] !== 0xff || f[i + 2] !== 0xff || f[i + 3] !== 0xff) { blank = false; break; }
+    if (!blank) { let b = ''; for (let i = s; i < s + 4096; i++) b += String.fromCharCode(f[i]); sectors[s] = btoa(b); }
+  }
+  const o = store(); o.flash = sectors; save(o);
+}
+function flashLoad(o) {
+  const f = new Uint8Array(x.memory.buffer, x.sim_flash(), x.sim_flash_size());
+  f.fill(0xff);
+  for (const [s, b64] of Object.entries(o.flash || {})) { const b = atob(b64); for (let i = 0; i < b.length; i++) f[+s + i] = b.charCodeAt(i); }
+}
+
+// The rig's knobs survive a power cycle (they are the rig, not the board).
+const KNOBS = [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21, 23, 26, 27, 28, 29, 30];
+let bench = null;
+function benchSnapshot() { const o = {}; KNOBS.forEach(i => o[i] = x.sim_get(i)); return o; }
+
+function boot(watchdog) {
+  if (x) bench = benchSnapshot();
+  const inst = new WebAssembly.Instance(module, {
+    env: { js_halt: p => { halted = cstr(p); } },
+    wasi_snapshot_preview1: { random_get: (p, n) => { crypto.getRandomValues(new Uint8Array(x.memory.buffer, p, n)); return 0; } },
+  });
+  x = inst.exports; x._initialize(); halted = null;
+  x.sim_bench_init();
+  const o = store();
+  flashLoad(o);
+  if (bench) Object.entries(bench).forEach(([k, v]) => x.sim_set(+k, v));
+  const d = new Date();
+  x.sim_boot(watchdog ? 1 : 0, Math.floor(d.getTime() / 1000) - d.getTimezoneOffset() * 60);
+  $('ver').textContent = 'firmware ' + cstr(x.sim_version());
+  lastFrames = -1;
+  syncControls();
+}
+
+function draw() {
+  // The backlight: 10 % after 10 min with no touch. Shown at 35 % so the
+  // dimmed screen can still be read here; on the panel 10 % is the real level.
+  const bl = x.sim_backlight ? x.sim_backlight() : 255;
+  if (bl !== lastBl) { lastBl = bl; $('screen').style.filter = bl >= 255 ? '' : 'brightness(' + (bl ? Math.max(bl / 255, 0.35) : 0) + ')'; }
+  const f = x.sim_frames();
+  if (f === lastFrames) return;
+  lastFrames = f;
+  const fb = new Uint16Array(x.memory.buffer, x.sim_fb(), 480 * 272), d = img.data;
+  for (let i = 0, j = 0; i < fb.length; i++, j += 4) {
+    const c = fb[i];
+    d[j] = ((c >> 11) & 31) * 255 / 31; d[j + 1] = ((c >> 5) & 63) * 255 / 63; d[j + 2] = (c & 31) * 255 / 31; d[j + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// The text port (port 5025 on the board) is not shown on the page: its
+// answers are kept here, and tests/page.js sends lines and reads them
+// through textPort.
+let portText = '';
+function drain() {
+  const n = x.sim_tx_len();
+  if (!n) return;
+  portText = (portText + new TextDecoder().decode(new Uint8Array(x.memory.buffer, x.sim_tx(), n)).replace(/\r/g, '')).slice(-50000);
+  x.sim_tx_clear();
+}
+const textPort = {
+  send(line) {
+    const b = new TextEncoder().encode(line + '\r');
+    for (let i = 0; i < b.length; i += 256) {
+      const part = b.subarray(i, i + 256);
+      new Uint8Array(x.memory.buffer, x.sim_rx_buf(), part.length).set(part);
+      x.sim_rx(part.length);
+    }
+  },
+  text: () => portText,
+};
+
+// Touch. A press is held for at least 80 ms of simulated time, so a quick
+// click is not lost between two reads of the touch panel (every 30 ms).
+// A second finger is the board's second touch (STOP for any finger): on a
+// touchscreen, put a second finger down; with a mouse, Shift+click holds a
+// press down (until the next Shift+click) and a plain click is the second.
+let p1 = null, p2 = null, pressAt = 0, releaseDue = false, tx = 0, ty = 0;
+function touchPos(e) {
+  const r = cv.getBoundingClientRect();
+  return [Math.max(0, Math.min(479, Math.round((e.clientX - r.left) * 480 / r.width))),
+          Math.max(0, Math.min(271, Math.round((e.clientY - r.top) * 272 / r.height)))];
+}
+function touchRelease() {
+  if (releaseDue && x.sim_ms() - pressAt >= 80) { releaseDue = false; x.sim_touch(tx, ty, 0); }
+}
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  const [px, py] = touchPos(e);
+  if (e.shiftKey && e.pointerType === 'mouse') {
+    if (p1 === 'held') { p1 = null; releaseDue = true; touchRelease(); return; }
+    if (p1 !== null) return;
+    p1 = 'held';
+  } else if (p1 === null) {
+    p1 = e.pointerId;
+  } else {
+    if (p2 === null) { p2 = e.pointerId; x.sim_touch2(px, py, 1); }
+    return;
+  }
+  releaseDue = false; tx = px; ty = py; pressAt = x.sim_ms(); x.sim_touch(tx, ty, 1);
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerId === p1) { [tx, ty] = touchPos(e); x.sim_touch(tx, ty, 1); }
+  else if (e.pointerId === p2) { const [px, py] = touchPos(e); x.sim_touch2(px, py, 1); }
+});
+const up = e => {
+  if (e.pointerId === p2) { p2 = null; const [px, py] = touchPos(e); x.sim_touch2(px, py, 0); }
+  else if (e.pointerId === p1) { p1 = null; [tx, ty] = touchPos(e); releaseDue = true; touchRelease(); }
+};
+cv.addEventListener('pointerup', up);
+cv.addEventListener('pointercancel', up);
+
+// Rig controls
+function syncControls() {
+  document.querySelectorAll('.tg').forEach(b => {
+    let on = !!x.sim_get(+b.dataset.id);
+    if (b.classList.contains('inv')) on = !on;
+    const yesNo = b.textContent === 'Yes' || b.textContent === 'No';
+    b.textContent = yesNo ? (on ? 'Yes' : 'No') : (on ? 'On' : 'Off');
+    b.classList.toggle('on', on);
+  });
+  document.querySelectorAll('.sel').forEach(s => { s.value = String(x.sim_get(+s.dataset.id)); });
+  $('psup').value = x.sim_get(6); $('leak').value = x.sim_get(7); $('sink').value = x.sim_get(8);
+  $('lag').value = x.sim_get(23); $('pleak').value = x.sim_get(26);
+}
+document.querySelectorAll('.tg').forEach(b => b.onclick = () => { x.sim_set(+b.dataset.id, x.sim_get(+b.dataset.id) ? 0 : 1); syncControls(); });
+document.querySelectorAll('.sel').forEach(s => s.onchange = () => x.sim_set(+s.dataset.id, +s.value));
+$('psup').onchange = () => x.sim_set(6, +$('psup').value);
+$('leak').onchange = () => x.sim_set(7, +$('leak').value);
+$('sink').onchange = () => x.sim_set(8, +$('sink').value);
+document.querySelectorAll('[data-sink]').forEach(b => b.onclick = () => { x.sim_set(8, +b.dataset.sink); syncControls(); });
+$('lag').onchange = () => x.sim_set(23, +$('lag').value);
+$('pleak').onchange = () => x.sim_set(26, +$('pleak').value);
+document.querySelectorAll('[data-pleak]').forEach(b => b.onclick = () => { x.sim_set(26, +b.dataset.pleak); syncControls(); });
+document.querySelectorAll('[data-lag]').forEach(b => b.onclick = () => { x.sim_set(23, +b.dataset.lag); syncControls(); });
+$('p1go').onclick = () => { const v = +$('p1set').value; if (v > 0) x.sim_set(0, v); };
+$('aiorst').onclick = () => x.sim_set(18, 1);
+$('aiostop').onclick = () => x.sim_set(22, 1);
+$('power').onclick = () => { flashSave(); boot(false); };
+// New board erases the flash at a second click within 3 s.
+let freshAt = -1e9;   // when the first click asked
+$('fresh').onclick = () => {
+  const b = $('fresh');
+  if (performance.now() - freshAt > 3000) {
+    freshAt = performance.now();
+    b.textContent = 'Click again to erase';
+    setTimeout(() => { if (performance.now() - freshAt >= 3000) b.textContent = 'New board'; }, 3100);
+    return;
+  }
+  freshAt = -1e9; b.textContent = 'New board';
+  const o = store(); o.flash = {}; save(o); bench = null; x = null; boot(false);
+};
+
+const sci = v => Number.isFinite(v) ? v.toExponential(2).replace(/e([+-])(\d)$/, 'E$10$2').replace('e', 'E') + ' mb' : '----';
+function readouts() {
+  $('p1').textContent = sci(x.sim_get(0));
+  $('p2').textContent = sci(x.sim_get(1));
+  const xv = x.sim_get(2);
+  $('xv').textContent = (xv * 100).toFixed(0) + ' % open' + (x.sim_get(16) ? ', pilot on' : '');
+  $('he').textContent = x.sim_get(17).toFixed(1) + ' %, ' + x.sim_get(3).toFixed(2) + ' mb.L/s';
+  const s = Math.floor(x.sim_ms() / 1000);
+  $('simtime').textContent = 'up ' + Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+// Main loop: simulated time follows real time times the speed, within a
+// budget per frame so the page stays responsive.
+let last = performance.now(), debt = 0, slow = false;
+function frame(now) {
+  // A finger on the screen runs at real time, so holds and long presses
+  // last as long as the finger does.
+  let speed = +$('speed').value;
+  if (speed > 1 && (p1 !== null || releaseDue)) { speed = 1; debt = Math.min(debt, 100); }
+  const dt = Math.min(now - last, 100);
+  last = now;
+  if (x && !halted && speed > 0) {
+    debt += speed >= 600 ? 1e9 : dt * speed;
+    const t0 = performance.now();
+    try {
+      while (debt >= 1 && performance.now() - t0 < 12) {
+        const n = Math.min(Math.floor(debt), 50);
+        x.sim_run(n); debt -= n;
+        drain(); touchRelease();
+      }
+      slow = debt > 2000 && speed < 600;
+      if (speed >= 600 || debt > 5000) debt = 0;
+    } catch (e) {
+      drain();
+      halted = halted || String(e);
+    }
+    if (halted) {
+      $('halt').style.display = 'block';
+      $('halt').textContent = 'The firmware stopped (' + halted + '). The watchdog resets the board.';
+      flashSave();
+      setTimeout(() => { $('halt').style.display = 'none'; boot(true); }, 1500);
+    }
+  }
+  if (x) {
+    draw(); readouts(); drain();
+    if (x.sim_flash_take_dirty()) flashTimer = now;
+    if (flashTimer && now - flashTimer > 500) { flashTimer = 0; flashSave(); }
+  }
+  $('clock').textContent = slow ? 'running slower than asked' : '';
+  requestAnimationFrame(frame);
+}
+addEventListener('beforeunload', () => { if (x) flashSave(); });
+boot(false);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

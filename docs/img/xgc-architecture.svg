@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 740" width="1160" height="740" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="740" fill="#ffffff"/>
+
+  <!-- groups -->
+  <rect x="20" y="30" width="240" height="580" rx="4" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="32" y="52" font-size="14" font-weight="bold" fill="#333">Gas handling</text>
+  <rect x="440" y="30" width="400" height="655" rx="4" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="452" y="52" font-size="14" font-weight="bold" fill="#333">xGC electronics</text>
+
+  <!-- blocks -->
+  <g fill="#ffffff" stroke="#333" stroke-width="1.5">
+    <rect x="50" y="70" width="180" height="100" rx="3"/>
+    <rect x="50" y="200" width="180" height="70" rx="3"/>
+    <rect x="50" y="290" width="180" height="70" rx="3"/>
+    <rect x="50" y="390" width="180" height="90" rx="3"/>
+    <rect x="50" y="510" width="180" height="70" rx="3"/>
+
+    <rect x="460" y="70" width="170" height="50" rx="3"/>
+    <rect x="460" y="140" width="170" height="180" rx="3"/>
+    <rect x="460" y="380" width="170" height="180" rx="3"/>
+
+    <rect x="680" y="70" width="140" height="490" rx="3"/>
+    <rect x="460" y="615" width="170" height="50" rx="3"/>
+    <rect x="680" y="615" width="140" height="50" rx="3"/>
+
+    <rect x="950" y="250" width="190" height="110" rx="3"/>
+    <rect x="950" y="615" width="190" height="50" rx="3"/>
+  </g>
+
+  <g font-size="13" fill="#111" text-anchor="middle">
+    <text x="140" y="106" font-weight="bold">Sample space gauge</text>
+    <text x="140" y="124">PCR 280: PT-2 or PT-3</text>
+    <text x="140" y="142">RPT 200 AR: PT-4</text>
+
+    <text x="140" y="230" font-weight="bold">Pump line gauge PT-1</text>
+    <text x="140" y="248">Pfeiffer PCR 280</text>
+
+    <text x="140" y="320" font-weight="bold">Helium valve FV-1</text>
+    <text x="140" y="338">Bürkert 2871 on an 8605</text>
+
+    <text x="140" y="422" font-weight="bold">Pump valve XV-1</text>
+    <text x="140" y="440">24 V pilot coil</text>
+    <text x="140" y="458">open and shut switches</text>
+
+    <text x="140" y="540" font-weight="bold">Supply switch PSL-1</text>
+    <text x="140" y="558">Festo PEV, helium supply</text>
+
+    <text x="545" y="91" font-weight="bold">RS485 8 Click</text>
+    <text x="545" y="109">RPT 200 AR gauge</text>
+
+    <text x="545" y="218" font-weight="bold">AD-SWIO Click</text>
+    <text x="545" y="236">two gauge inputs</text>
+    <text x="545" y="254">0 to 10 V valve output</text>
+
+    <text x="545" y="458" font-weight="bold">DIGI I/O Click</text>
+    <text x="545" y="476">24 V pilot output</text>
+    <text x="545" y="494">three switch inputs</text>
+
+    <text x="750" y="278" font-weight="bold">Main board</text>
+    <text x="750" y="296">Mikromedia 4</text>
+    <text x="750" y="314">STM32F407</text>
+    <text x="750" y="340">modes and interlocks</text>
+    <text x="750" y="358">4.3 in touchscreen</text>
+    <text x="750" y="376">Ethernet</text>
+
+    <text x="545" y="636" font-weight="bold">DC-DC converter</text>
+    <text x="545" y="654">24 V to 12 V</text>
+
+    <text x="750" y="636" font-weight="bold">PoE splitter</text>
+    <text x="750" y="654">24 V and data</text>
+
+    <text x="1045" y="290" font-weight="bold">Network clients</text>
+    <text x="1045" y="314">text commands, port 5025</text>
+    <text x="1045" y="332">SECoP driver</text>
+
+    <text x="1045" y="636" font-weight="bold">Network switch</text>
+    <text x="1045" y="654">PoE</text>
+  </g>
+
+  <g stroke="#333" stroke-width="1.5" fill="none">
+    <!-- cables -->
+    <line x1="230" y1="95" x2="460" y2="95" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="230" y1="155" x2="460" y2="155" marker-end="url(#a)"/>
+    <line x1="230" y1="235" x2="460" y2="235" marker-end="url(#a)"/>
+    <line x1="460" y1="305" x2="230" y2="305" marker-end="url(#a)"/>
+    <line x1="460" y1="410" x2="230" y2="410" marker-end="url(#a)"/>
+    <line x1="230" y1="460" x2="460" y2="460" marker-end="url(#a)"/>
+    <line x1="230" y1="545" x2="460" y2="545" marker-end="url(#a)"/>
+
+    <!-- Click boards and main board -->
+    <line x1="630" y1="95" x2="680" y2="95" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="630" y1="230" x2="680" y2="230" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="630" y1="470" x2="680" y2="470" marker-start="url(#a)" marker-end="url(#a)"/>
+
+    <!-- power and network -->
+    <line x1="760" y1="615" x2="760" y2="560" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="680" y1="640" x2="630" y2="640" marker-end="url(#a)"/>
+    <polyline points="545,615 545,590 715,590 715,560" marker-end="url(#a)"/>
+    <line x1="820" y1="640" x2="950" y2="640" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="1045" y1="615" x2="1045" y2="360" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+
+  <!-- labels -->
+  <g font-size="12" fill="#333" text-anchor="middle">
+    <text x="345" y="87">RS-485, RPT 200 AR</text>
+    <text x="345" y="147">0 to 10 V signal, PCR 280</text>
+    <text x="345" y="227">0 to 10 V signal</text>
+    <text x="345" y="297">0 to 10 V command</text>
+    <text x="345" y="402">switched 24 V</text>
+    <text x="345" y="452">two switch contacts</text>
+    <text x="345" y="537">switch contact</text>
+
+    <text x="896" y="632">Ethernet with PoE</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="768" y="594">Ethernet</text>
+    <text x="555" y="606">12 V</text>
+    <text x="643" y="632" text-anchor="end" dx="14">24 V</text>
+    <text x="1055" y="490">Ethernet</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="11" fill="#555">
+    <line x1="20" y1="716" x2="50" y2="716" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="58" y="720">electrical signal or supply</text>
+  </g>
+</svg>
