@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1090" viewBox="0 0 1240 1090" font-family="Helvetica, Arial, sans-serif">
+<rect width="1240" height="1090" fill="#fff"/>
+<text x="40" y="44" font-size="20" text-anchor="start" fill="#000" font-weight="bold">xGC P&amp;ID</text>
+<rect x="300" y="80" width="900" height="780" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="10,6"/>
+<text x="1188" y="846" font-size="14" text-anchor="end" fill="#666">xGC case</text>
+<rect x="60" y="238" width="140" height="44" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="130" y="265" font-size="13" text-anchor="middle" fill="#000">Helium supply</text>
+<polyline points="200,260 1020,260 1020,480" fill="none" stroke="#000" stroke-width="2.5"/>
+<polygon points="254,254 266,260 254,266" fill="#000"/>
+<polygon points="1014,374 1020,386 1026,374" fill="#000"/>
+<circle cx="340" cy="260" r="4.5" fill="#000"/>
+<polyline points="450,260 450,214" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="438.8,186 450,200 461.2,186" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="438.8,214 450,200 461.2,214" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="450,186 442,182 458,176 442,170 458,164 450,160" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="462,200 484,200" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="484,193 496,200 484,207" fill="#000"/>
+<text x="450" y="294" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PRV-1</text>
+<text x="450" y="310" font-size="13" text-anchor="middle" fill="#000">Swagelok SS-RL3M4-F4</text>
+<polyline points="600,260 600,184" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="600" cy="160" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="600" y="157" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PSL</text>
+<text x="600" y="174" font-size="13" text-anchor="middle" fill="#000">1</text>
+<text x="600" y="294" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PSL-1</text>
+<text x="600" y="310" font-size="13" text-anchor="middle" fill="#000">Festo PEV, supply OK</text>
+<polygon points="746,248.8 760,260 746,271.2" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="774,248.8 760,260 774,271.2" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="760,249 760,230" fill="none" stroke="#000" stroke-width="2"/>
+<path d="M744,230 A16,16 0 0 1 776,230 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="776,222 800,222 800,260" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="760" y="294" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">REG-1</text>
+<text x="760" y="310" font-size="13" text-anchor="middle" fill="#000">Festo, 1 bar gauge</text>
+<polygon points="886,248.8 900,260 886,271.2" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="914,248.8 900,260 914,271.2" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="900,249 900,230" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="888" y="206" width="24" height="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="900" y="223" font-size="13" text-anchor="middle" fill="#000">S</text>
+<text x="900" y="294" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">FV-1</text>
+<text x="900" y="310" font-size="13" text-anchor="middle" fill="#000">Bürkert 2871</text>
+<text x="900" y="326" font-size="13" text-anchor="middle" fill="#000">8605 driver, 0-10 V</text>
+<circle cx="1020" cy="480" r="4.5" fill="#000"/>
+<polyline points="1020,480 280,480" fill="none" stroke="#000" stroke-width="2.5"/>
+<polygon points="706,474 694,480 706,486" fill="#000"/>
+<polyline points="450,480 450,434" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="438.8,406 450,420 461.2,406" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="438.8,434 450,420 461.2,434" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="450,406 442,402 458,396 442,390 458,384 450,380" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="462,420 484,420" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="484,413 496,420 484,427" fill="#000"/>
+<text x="510" y="408" font-size="13" text-anchor="start" fill="#000" font-weight="bold">PSV-2</text>
+<text x="510" y="424" font-size="13" text-anchor="start" fill="#000">Pfeiffer 120VUS016 relief</text>
+<text x="510" y="440" font-size="13" text-anchor="start" fill="#000">DN 16 ISO-KF</text>
+<text x="860" y="506" font-size="13" text-anchor="middle" fill="#666">sample line</text>
+<rect x="40" y="400" width="240" height="160" rx="14" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="160" y="474" font-size="16" text-anchor="middle" fill="#000" font-weight="bold">Cryostat</text>
+<text x="160" y="496" font-size="14" text-anchor="middle" fill="#000">sample space</text>
+<polyline points="80,560 80,596" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="80" cy="620" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="80" y="617" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PT</text>
+<text x="80" y="634" font-size="13" text-anchor="middle" fill="#000">2</text>
+<text x="80" y="666" font-size="12" text-anchor="middle" fill="#000">PCR 280</text>
+<text x="80" y="681" font-size="12" text-anchor="middle" fill="#000">direct</text>
+<polyline points="160,560 160,596" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="160" cy="620" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="160" y="617" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PT</text>
+<text x="160" y="634" font-size="13" text-anchor="middle" fill="#000">3</text>
+<text x="160" y="666" font-size="12" text-anchor="middle" fill="#000">PCR 280 via</text>
+<text x="160" y="681" font-size="12" text-anchor="middle" fill="#000">OmniControl</text>
+<polyline points="240,560 240,596" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="240" cy="620" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="240" y="617" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PT</text>
+<text x="240" y="634" font-size="13" text-anchor="middle" fill="#000">4</text>
+<text x="240" y="666" font-size="12" text-anchor="middle" fill="#000">RPT 200 AR</text>
+<text x="240" y="681" font-size="12" text-anchor="middle" fill="#000">RS-485</text>
+<polyline points="1020,480 1020,780 160,780" fill="none" stroke="#000" stroke-width="2.5"/>
+<polygon points="1008.8,626 1020,640 1031.2,626" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="1008.8,654 1020,640 1031.2,654" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="1014,714 1020,726 1026,714" fill="#000"/>
+<polygon points="706,774 694,780 706,786" fill="#000"/>
+<polyline points="1031,640 1050,640" fill="none" stroke="#000" stroke-width="2"/>
+<path d="M1050,624 A16,16 0 0 1 1050,656 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="1058,624 1058,610" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="1046" y="586" width="24" height="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1058" y="603" font-size="13" text-anchor="middle" fill="#000">S</text>
+<text x="1036" y="684" font-size="13" text-anchor="start" fill="#000" font-weight="bold">XV-1</text>
+<text x="1036" y="700" font-size="13" text-anchor="start" fill="#000">DN 16 ISO-KF, pneumatic</text>
+<text x="1036" y="716" font-size="13" text-anchor="start" fill="#000">24 V pilot</text>
+<circle cx="920" cy="600" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="920" y="597" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">ZSO</text>
+<text x="920" y="614" font-size="13" text-anchor="middle" fill="#000">1</text>
+<polyline points="944,600 1008,634" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="920" cy="680" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="920" y="677" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">ZSC</text>
+<text x="920" y="694" font-size="13" text-anchor="middle" fill="#000">1</text>
+<polyline points="944,680 1008,646" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="884" y="645" font-size="13" text-anchor="end" fill="#000">reed switches</text>
+<polyline points="760,780 760,724" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="760" cy="700" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="760" y="697" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PT</text>
+<text x="760" y="714" font-size="13" text-anchor="middle" fill="#000">1</text>
+<text x="760" y="808" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">PT-1</text>
+<text x="760" y="824" font-size="13" text-anchor="middle" fill="#000">PCR 280, pump line</text>
+<circle cx="160" cy="780" r="30" fill="#fff" stroke="#000" stroke-width="2"/>
+<polygon points="180,760 138,780 180,800" fill="none" stroke="#000" stroke-width="2"/>
+<text x="160" y="736" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">Vacuum pump</text>
+<polyline points="160,810 160,850" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="154,844 160,856 166,844" fill="#000"/>
+<text x="174" y="854" font-size="13" text-anchor="start" fill="#000">exhaust</text>
+<polyline points="340,260 340,110 1140,110 1140,598 1070,598" fill="none" stroke="#000" stroke-width="1.8"/>
+<polyline points="333.0,186.0 347.0,176.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="333.0,194.0 347.0,184.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="392.53846153846155,117.0 402.53846153846155,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="400.53846153846155,117.0 410.53846153846155,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="454.0769230769231,117.0 464.0769230769231,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="462.0769230769231,117.0 472.0769230769231,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="515.6153846153846,117.0 525.6153846153846,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="523.6153846153846,117.0 533.6153846153846,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="577.1538461538462,117.0 587.1538461538462,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="585.1538461538462,117.0 595.1538461538462,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="638.6923076923076,117.0 648.6923076923076,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="646.6923076923076,117.0 656.6923076923076,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="700.2307692307693,117.0 710.2307692307693,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="708.2307692307693,117.0 718.2307692307693,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="761.7692307692307,117.0 771.7692307692307,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="769.7692307692307,117.0 779.7692307692307,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="823.3076923076924,117.0 833.3076923076924,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="831.3076923076924,117.0 841.3076923076924,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="884.8461538461538,117.0 894.8461538461538,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="892.8461538461538,117.0 902.8461538461538,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="946.3846153846154,117.0 956.3846153846154,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="954.3846153846154,117.0 964.3846153846154,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1007.9230769230769,117.0 1017.9230769230769,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1015.9230769230769,117.0 1025.923076923077,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1069.4615384615386,117.0 1079.4615384615386,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1077.4615384615386,117.0 1087.4615384615386,103.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,172.0 1147.0,162.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,180.0 1147.0,170.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,233.0 1147.0,223.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,241.0 1147.0,231.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,294.0 1147.0,284.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,302.0 1147.0,292.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,355.0 1147.0,345.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,363.0 1147.0,353.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,416.0 1147.0,406.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,424.0 1147.0,414.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,477.0 1147.0,467.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,485.0 1147.0,475.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,538.0 1147.0,528.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1133.0,546.0 1147.0,536.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="760" y="100" font-size="13" text-anchor="middle" fill="#000">pilot helium at supply pressure</text>
+<text x="40" y="896" font-size="13" text-anchor="start" fill="#000" font-weight="bold">LEGEND</text>
+<polyline points="40,920 100,920" fill="none" stroke="#000" stroke-width="2.5"/>
+<text x="112" y="925" font-size="12" text-anchor="start" fill="#000">PROCESS GAS</text>
+<polyline points="260,920 380,920" fill="none" stroke="#000" stroke-width="1.8"/>
+<polyline points="311.0,927.0 321.0,913.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="319.0,927.0 329.0,913.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="392" y="925" font-size="12" text-anchor="start" fill="#000">PNEUMATIC SIGNAL (PILOT HELIUM)</text>
+<polyline points="640,920 700,920" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="712" y="925" font-size="12" text-anchor="start" fill="#000">MECHANICAL LINK, POSITION SWITCH</text>
+<text x="40" y="960" font-size="13" text-anchor="start" fill="#000" font-weight="bold">NOTES</text>
+<text x="40" y="984" font-size="12" text-anchor="start" fill="#000">1.</text>
+<text x="62" y="984" font-size="12" text-anchor="start" fill="#000">ONLY ONE SAMPLE SPACE PRESSURE TRANSMITTER IS FITTED: PT-2, PT-3 OR PT-4.</text>
+<text x="40" y="1004" font-size="12" text-anchor="start" fill="#000">2.</text>
+<text x="62" y="1004" font-size="12" text-anchor="start" fill="#000">CONTROLLER INPUTS: PT-1, PT-2 AND PT-3 0-10 V ANALOGUE; PT-4 RS-485; PSL-1, ZSO-1 AND ZSC-1 24 V DIGITAL.</text>
+<text x="40" y="1024" font-size="12" text-anchor="start" fill="#000">3.</text>
+<text x="62" y="1024" font-size="12" text-anchor="start" fill="#000">CONTROLLER OUTPUTS: FV-1 0-10 V ANALOGUE SETPOINT; XV-1 PILOT SOLENOID 24 V DIGITAL.</text>
+<text x="40" y="1044" font-size="12" text-anchor="start" fill="#000">4.</text>
+<text x="62" y="1044" font-size="12" text-anchor="start" fill="#000">PT-1 MEASURES THE PUMP LINE DOWNSTREAM OF XV-1, INDEPENDENT OF THE VALVE POSITION.</text>
+<text x="40" y="1064" font-size="12" text-anchor="start" fill="#000">5.</text>
+<text x="62" y="1064" font-size="12" text-anchor="start" fill="#000">OVERPRESSURE PROTECTION: PRV-1 ON THE HELIUM SUPPLY MANIFOLD, PSV-2 ON THE SAMPLE LINE.</text>
+</svg>
